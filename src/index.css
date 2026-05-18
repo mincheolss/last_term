@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Caveat:wght@400;600;700&family=Gochi+Hand&display=swap');
+
+:root {
+  --font-display: 'Gaegu', cursive;
+  --font-hand:    'Caveat', cursive;
+  --font-body:    'Noto Sans KR', sans-serif;
+  --accent:       #C8612A;
+  --card-bg:      rgba(251,245,230,0.90);
+  --card-border:  rgba(180,140,80,0.55);
+  --text-primary:   #3A2010;
+  --text-secondary: #7A5030;
+  --text-muted:     #B89070;
+  --chalk-bg:     #2E3D2A;
+  --chalk-text:   #F5F0DC;
+  --sidebar-bg:   rgba(251,245,230,0.98);
+  --border-soft:  rgba(200,160,90,0.45);
+  --border-mid:   rgba(180,130,70,0.55);
+  --diary-bg:     rgba(255,253,248,0.96);
+  --diary-ruled:  rgba(200,165,100,0.22);
+  --wood-light:   #C4956A;
+  --wood-dark:    #7A5030;
+  --bubble-user:  #C8612A;
+  --accent-soft:  rgba(200,97,42,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: #0E0A06;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root { min-height: 100vh; }
+button, textarea, input { font-family: var(--font-body); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(200,160,90,0.4); border-radius: 99px; }
+
+/* Tag pill */
+.tag-pill {
+  background: rgba(90,130,70,0.85);
+  color: white;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* illus-card for sidebar */
+.illus-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 3px 16px rgba(0,0,0,0.18);
+}
+
+/* Sidebar elements */
+.btn-chalk {
+  background: rgba(90,130,70,0.88);
+  color: white;
+  border: 1.5px solid rgba(120,180,90,0.5);
+  border-radius: 28px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 14px rgba(60,100,40,0.3);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn-chalk:hover { transform: translateY(-2px); }
+.btn-chalk:active { transform: translateY(1px); }
+
+body.night-mode {
+  --card-bg:      rgba(20,12,6,0.88);
+  --card-border:  rgba(160,100,50,0.4);
+  --text-primary:   #F0E0C0;
+  --text-secondary: #C09060;
+  --text-muted:     #9A7050;
+  --sidebar-bg:   rgba(18,10,4,0.98);
+  --border-soft:  rgba(140,90,40,0.3);
+  --border-mid:   rgba(160,100,50,0.4);
+  --diary-bg:     rgba(20,12,6,0.96);
+  --diary-ruled:  rgba(160,110,50,0.18);
+  --accent-soft:  rgba(200,97,42,0.18);
+}
+
+/* Smooth transitions */
+div, section, aside, nav { transition: background-color 2s ease, color 0.5s ease; }
