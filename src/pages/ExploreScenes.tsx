@@ -232,6 +232,18 @@ export function ExploreScene({ isDark }: { isDark: boolean }) {
           h={38}
           onClick={() => setPhase("ordering_category")}
         />
+        {/* 야바위 게임 */}
+        <HotspotBtn
+          label="야바위"
+          hint="야바위 미니게임을 해볼래요?"
+          icon="🎲"
+          x={72}
+          y={58}
+          w={16}
+          h={18}
+          onClick={() => setPhase("yabawi")}
+          glow={true}
+        />
 
         {/* Floating guide when drink is ready */}
         {completedOrder && (
@@ -1949,6 +1961,35 @@ export function BarSeatScene({ isDark }: { isDark: boolean }) {
             )}
           </div>
 
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 10,
+              marginBottom: 6,
+            }}
+          >
+            <div style={{ fontSize: 12, color: "#F5F0DC" }}>
+              🍹 대화 중에도 야바위 미니게임을 즐길 수 있어요.
+            </div>
+            <button
+              onClick={() => setPhase("yabawi")}
+              style={{
+                padding: "8px 14px",
+                background: "rgba(255,255,255,0.96)",
+                border: "1px solid rgba(200,180,120,0.45)",
+                borderRadius: 22,
+                color: "#3A2A10",
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: "pointer",
+                boxShadow: "0 2px 10px rgba(0,0,0,0.12)",
+              }}
+            >
+              🎲 야바위 도전하기
+            </button>
+          </div>
           {/* Input */}
           <div style={{ display: "flex", gap: 10 }}>
             <input

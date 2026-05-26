@@ -604,23 +604,23 @@ export function Sidebar() {
                   <CalendarView entries={diaryEntries} />
                 ) : (
                   <>
-                    {allTags.length > 0 && (
-                      <div style={{ padding: "10px 14px 0" }}>
-                        <div style={{ marginBottom: 8 }}>
-                          <input
-                            value={searchText}
-                            onChange={(e) => setSearchText(e.target.value)}
-                            placeholder="검색: 내용 또는 태그"
-                            style={{
-                              width: "100%",
-                              padding: "8px 10px",
-                              borderRadius: 10,
-                              border: "1.2px solid rgba(150,130,100,0.2)",
-                              fontSize: 13,
-                              outline: "none",
-                            }}
-                          />
-                        </div>
+                    <div style={{ padding: "10px 14px 0" }}>
+                      <div style={{ marginBottom: 8 }}>
+                        <input
+                          value={searchText}
+                          onChange={(e) => setSearchText(e.target.value)}
+                          placeholder="검색: 내용 또는 태그"
+                          style={{
+                            width: "100%",
+                            padding: "8px 10px",
+                            borderRadius: 10,
+                            border: "1.2px solid rgba(150,130,100,0.2)",
+                            fontSize: 13,
+                            outline: "none",
+                          }}
+                        />
+                      </div>
+                      {allTags.length > 0 && (
                         <div
                           style={{ display: "flex", gap: 5, flexWrap: "wrap" }}
                         >
@@ -670,8 +670,8 @@ export function Sidebar() {
                             </motion.button>
                           ))}
                         </div>
-                      </div>
-                    )}
+                      )}
+                    </div>
                     {filtered.length === 0 ? (
                       <div
                         style={{
@@ -890,6 +890,33 @@ export function Sidebar() {
                   <Map size={14} /> 카페 탐색하기 {completedOrder.drink?.emoji}
                 </motion.button>
               )}
+
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  setSidebarOpen(false);
+                  setPhase("explore");
+                }}
+                style={{
+                  width: "100%",
+                  padding: "11px",
+                  background: "rgba(58,90,48,0.12)",
+                  border: "1.5px solid rgba(100,160,70,0.4)",
+                  borderRadius: 12,
+                  color: "#3A5A30",
+                  fontFamily: "var(--font-body)",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 7,
+                }}
+              >
+                <Map size={14} /> 음료 없이 카페 입장하기
+              </motion.button>
 
               <motion.button
                 whileHover={{ scale: 1.02 }}

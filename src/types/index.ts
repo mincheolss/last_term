@@ -1,4 +1,4 @@
-export type DrinkCategory = 'tea' | 'ade' | 'frappe' | 'coffee';
+export type DrinkCategory = "tea" | "ade" | "frappe" | "coffee";
 
 export interface DrinkOption {
   id: string;
@@ -10,9 +10,9 @@ export interface DrinkOption {
 export interface DrinkOrder {
   category: DrinkCategory;
   drink: DrinkOption;
-  temperature: 'hot' | 'cold' | 'iced';
-  sweetness: 'less' | 'normal' | 'more';
-  iceAmount?: 'none' | 'little' | 'normal' | 'lots';
+  temperature: "hot" | "cold" | "iced";
+  sweetness: "less" | "normal" | "more";
+  iceAmount?: "none" | "little" | "normal" | "lots";
   toppings: string[];
 }
 
@@ -34,33 +34,34 @@ export interface DiaryEntry {
 
 // Ordering + diary flow
 export type OrderPhase =
-  | 'ordering_category'
-  | 'ordering_drink'
-  | 'ordering_temperature'
-  | 'ordering_sweetness'
-  | 'ordering_ice'
-  | 'ordering_toppings'
-  | 'order_confirm'
-  | 'chef_cooking'
-  | 'manager_chat'
-  | 'diary_writing';
+  | "ordering_category"
+  | "ordering_drink"
+  | "ordering_temperature"
+  | "ordering_sweetness"
+  | "ordering_ice"
+  | "ordering_toppings"
+  | "order_confirm"
+  | "chef_cooking"
+  | "manager_chat"
+  | "diary_writing";
 
 // Exploration scenes
 export type SceneId =
-  | 'explore'         // cafe exterior — main hub
-  | 'outdoor_table'   // 1인칭: outdoor table with drink
-  | 'interior'        // cafe interior view
-  | 'window_seat'     // 1인칭: window seat
-  | 'bar_seat';       // 1인칭: bar counter — NPC chat
+  | "explore" // cafe exterior — main hub
+  | "outdoor_table" // 1인칭: outdoor table with drink
+  | "interior" // cafe interior view
+  | "window_seat" // 1인칭: window seat
+  | "bar_seat"; // 1인칭: bar counter — NPC chat
 
 export type AppPhase =
-  | 'intro'
+  | "intro"
   | OrderPhase
-  | 'drink_served'
-  | SceneId;
+  | "drink_served"
+  | SceneId
+  | "yabawi";
 
 export interface ChatMessage {
-  speaker: 'npc' | 'user';
+  speaker: "npc" | "user";
   text: string;
 }
 
@@ -71,8 +72,14 @@ export interface ConversationData {
   tags: string[];
 }
 
-export type TimeOfDay = 'dawn' | 'morning' | 'afternoon' | 'evening' | 'night' | 'latenight';
-export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+export type TimeOfDay =
+  | "dawn"
+  | "morning"
+  | "afternoon"
+  | "evening"
+  | "night"
+  | "latenight";
+export type Season = "spring" | "summer" | "autumn" | "winter";
 
 export interface RealWeather {
   temp: number;
@@ -86,14 +93,14 @@ export interface RealWeather {
 export interface AtmosphereConfig {
   timeOfDay: TimeOfDay;
   season: Season;
-  weatherCondition: 'clear' | 'cloudy' | 'rainy' | 'snowy';
+  weatherCondition: "clear" | "cloudy" | "rainy" | "snowy";
   bgMain: string;
   bgCeiling: string;
   bgFloor: string;
   windowBg: string;
   windowGlow: string;
   lampColor: string;
-  particleType: 'none' | 'rain' | 'snow' | 'leaves' | 'petals' | 'stars';
+  particleType: "none" | "rain" | "snow" | "leaves" | "petals" | "stars";
   ambientLabel: string;
   ambientEmoji: string;
 }
@@ -102,11 +109,13 @@ export interface AtmosphereConfig {
 export interface Hotspot {
   id: string;
   label: string;
-  hint: string;                // tooltip
+  hint: string; // tooltip
   icon: string;
   // position as % of image dimensions
-  x: number; y: number;
-  width: number; height: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
   targetPhase: AppPhase;
   cursor?: string;
 }
