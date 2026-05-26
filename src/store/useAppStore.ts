@@ -1,16 +1,28 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type {
-  AppPhase, DrinkOrder, DrinkOption, DrinkCategory,
-  DiaryEntry, ConversationData, TimeOfDay, Season, RealWeather,
-} from '../types';
-import type { CharacterId } from './characters';
-import { getTimeOfDay, getSeason } from './atmosphere';
-import { getRandomCharacter } from './characters';
+  AppPhase,
+  DrinkOrder,
+  DrinkOption,
+  DrinkCategory,
+  DiaryEntry,
+  ConversationData,
+  TimeOfDay,
+  Season,
+  RealWeather,
+} from "../types";
+import type { CharacterId } from "./characters";
+import { getTimeOfDay, getSeason } from "./atmosphere";
+import { getRandomCharacter } from "./characters";
 
 // All characters start at 10 (unlocked) — so the book is visible from day 1
 const DEFAULT_AFFINITIES: Partial<Record<CharacterId, number>> = {
-  yuri: 10, rea: 10, coco: 10, hana: 10, sol: 10, milo: 10,
+  yuri: 10,
+  rea: 10,
+  coco: 10,
+  hana: 10,
+  sol: 10,
+  milo: 10,
 };
 
 interface AppState {
@@ -21,10 +33,10 @@ interface AppState {
   diaryEntries: DiaryEntry[];
   currentDraft: string;
   sidebarOpen: boolean;
-  sidebarTab: 'list' | 'calendar';
+  sidebarTab: "list" | "calendar";
   realWeather: RealWeather | null;
-  timeOverride: 'day' | 'night' | null;
-  barChatMessages: { speaker: 'npc' | 'user'; text: string }[];
+  timeOverride: "day" | "night" | null;
+  barChatMessages: { speaker: "npc" | "user"; text: string }[];
   characterAffinities: Partial<Record<CharacterId, number>>;
   currentCharacterId: CharacterId;
   characterBookOpen: boolean;
@@ -33,18 +45,18 @@ interface AppState {
   setPhase: (phase: AppPhase) => void;
   setCategory: (category: DrinkCategory) => void;
   setDrink: (drink: DrinkOption) => void;
-  setTemperature: (temp: 'hot' | 'cold' | 'iced') => void;
-  setSweetness: (s: 'less' | 'normal' | 'more') => void;
-  setIceAmount: (ice: 'none' | 'little' | 'normal' | 'lots') => void;
+  setTemperature: (temp: "hot" | "cold" | "iced") => void;
+  setSweetness: (s: "less" | "normal" | "more") => void;
+  setIceAmount: (ice: "none" | "little" | "normal" | "lots") => void;
   setToppings: (toppings: string[]) => void;
   setConversation: (data: Partial<ConversationData>) => void;
   setDraft: (text: string) => void;
   saveDiary: (content: string, tags: string[]) => void;
   setSidebarOpen: (open: boolean) => void;
-  setSidebarTab: (tab: 'list' | 'calendar') => void;
+  setSidebarTab: (tab: "list" | "calendar") => void;
   setRealWeather: (w: RealWeather | null) => void;
-  setTimeOverride: (t: 'day' | 'night' | null) => void;
-  addBarMessage: (msg: { speaker: 'npc' | 'user'; text: string }) => void;
+  setTimeOverride: (t: "day" | "night" | null) => void;
+  addBarMessage: (msg: { speaker: "npc" | "user"; text: string }) => void;
   clearBarChat: () => void;
   gainAffinity: (id: CharacterId) => void;
   setCharacterBookOpen: (open: boolean) => void;
@@ -52,6 +64,7 @@ interface AppState {
   rollNewCharacter: () => void;
   resetOrder: () => void;
   startNewSession: () => void;
+  removeDiary: (id: string) => void;
 }
 
 function getNow(): { timeOfDay: TimeOfDay; season: Season; dateKey: string } {
@@ -66,14 +79,14 @@ function getNow(): { timeOfDay: TimeOfDay; season: Season; dateKey: string } {
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      phase: 'intro',
+      phase: "intro",
       currentOrder: {},
       completedOrder: null,
       conversation: {},
       diaryEntries: [],
-      currentDraft: '',
+      currentDraft: "",
       sidebarOpen: false,
-      sidebarTab: 'list',
+      sidebarTab: "list",
       realWeather: null,
       timeOverride: null,
       barChatMessages: [],
@@ -83,13 +96,20 @@ export const useAppStore = create<AppState>()(
       lastUnlockedCharacter: null,
 
       setPhase: (phase) => set({ phase }),
-      setCategory: (category) => set((s) => ({ currentOrder: { ...s.currentOrder, category } })),
-      setDrink: (drink) => set((s) => ({ currentOrder: { ...s.currentOrder, drink } })),
-      setTemperature: (temperature) => set((s) => ({ currentOrder: { ...s.currentOrder, temperature } })),
-      setSweetness: (sweetness) => set((s) => ({ currentOrder: { ...s.currentOrder, sweetness } })),
-      setIceAmount: (iceAmount) => set((s) => ({ currentOrder: { ...s.currentOrder, iceAmount } })),
-      setToppings: (toppings) => set((s) => ({ currentOrder: { ...s.currentOrder, toppings } })),
-      setConversation: (data) => set((s) => ({ conversation: { ...s.conversation, ...data } })),
+      setCategory: (category) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, category } })),
+      setDrink: (drink) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, drink } })),
+      setTemperature: (temperature) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, temperature } })),
+      setSweetness: (sweetness) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, sweetness } })),
+      setIceAmount: (iceAmount) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, iceAmount } })),
+      setToppings: (toppings) =>
+        set((s) => ({ currentOrder: { ...s.currentOrder, toppings } })),
+      setConversation: (data) =>
+        set((s) => ({ conversation: { ...s.conversation, ...data } })),
       setDraft: (currentDraft) => set({ currentDraft }),
 
       saveDiary: (content, tags) => {
@@ -97,13 +117,18 @@ export const useAppStore = create<AppState>()(
         const { timeOfDay, season, dateKey } = getNow();
         const entry: DiaryEntry = {
           id: Date.now().toString(),
-          date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }),
+          date: new Date().toLocaleDateString("ko-KR", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            weekday: "long",
+          }),
           dateKey,
-          weather: state.conversation.weather || '',
+          weather: state.conversation.weather || "",
           realWeather: state.realWeather || undefined,
-          mood: state.conversation.mood || '',
+          mood: state.conversation.mood || "",
           tags,
-          daySummary: state.conversation.dayHighlight || '',
+          daySummary: state.conversation.dayHighlight || "",
           content,
           drink: state.currentOrder as DrinkOrder,
           createdAt: Date.now(),
@@ -137,19 +162,28 @@ export const useAppStore = create<AppState>()(
       setSidebarTab: (sidebarTab) => set({ sidebarTab }),
       setRealWeather: (realWeather) => set({ realWeather }),
       setTimeOverride: (timeOverride) => set({ timeOverride }),
-      addBarMessage: (msg) => set((s) => ({ barChatMessages: [...s.barChatMessages, msg] })),
+      addBarMessage: (msg) =>
+        set((s) => ({ barChatMessages: [...s.barChatMessages, msg] })),
       clearBarChat: () => set({ barChatMessages: [] }),
-      resetOrder: () => set({ currentOrder: {}, conversation: {}, currentDraft: '' }),
+      removeDiary: (id: string) =>
+        set((s) => ({
+          diaryEntries: s.diaryEntries.filter((e) => e.id !== id),
+        })),
+      resetOrder: () =>
+        set({ currentOrder: {}, conversation: {}, currentDraft: "" }),
       startNewSession: () =>
         set({
-          phase: 'intro',
-          currentOrder: {}, completedOrder: null,
-          conversation: {}, currentDraft: '', barChatMessages: [],
-          currentCharacterId: getRandomCharacter(),  // re-roll on every new session
+          phase: "intro",
+          currentOrder: {},
+          completedOrder: null,
+          conversation: {},
+          currentDraft: "",
+          barChatMessages: [],
+          currentCharacterId: getRandomCharacter(), // re-roll on every new session
         }),
     }),
     {
-      name: 'cafe-diary-v8',
+      name: "cafe-diary-v8",
       partialize: (state) => ({
         diaryEntries: state.diaryEntries,
         characterAffinities: state.characterAffinities,
@@ -163,6 +197,6 @@ export const useAppStore = create<AppState>()(
           ...(persisted as any)?.characterAffinities,
         },
       }),
-    }
-  )
+    },
+  ),
 );
